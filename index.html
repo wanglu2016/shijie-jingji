@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界经济 · 2026 年度数据报告</title>
+<meta name="description" content="用图表读懂 2026 年的世界经济：IMF 最新预测、近 200 个经济体的增速、通胀与 GDP 排行，交互式世界地图，40 年长周期，以及战争、AI 投资、关税、通胀、债务等年度关键词。">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="世界经济 · 2026 年度数据报告">
+<meta property="og:description" content="IMF 预测 2026 年全球增长 3.1%、通胀 4.7%。地图、排行、长周期与年度关键词，一页读懂。">
+<meta property="og:image" content="https://wanglu2016.github.io/shijie-jingji/assets/img/og.png">
+<meta property="og:url" content="https://wanglu2016.github.io/shijie-jingji/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // 主题：先读用户在本页的选择，避免闪烁
+  (function () {
+    try {
+      var t = localStorage.getItem("we-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="世界经济 首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="1.8"><circle cx="16" cy="16" r="9.5"/><ellipse cx="16" cy="16" rx="4.2" ry="9.5"/><path d="M6.8 12.5h18.4M6.8 19.5h18.4"/></g></svg>
+      <span class="brand-text">世界经济</span><span class="brand-year">2026</span>
+    </a>
+    <nav class="nav" aria-label="章节">
+      <a href="#overview">总览</a>
+      <a href="#long">长周期</a>
+      <a href="#map">地图</a>
+      <a href="#rank">排行</a>
+      <a href="#shift">格局</a>
+      <a href="#topics">关键词</a>
+      <a href="#timeline">大事记</a>
+      <a href="#about">数据</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色/浅色">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 封面 ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">年度数据报告 · 截至 2026 年 12 月</p>
+    <h1 class="hero-title">世界经济</h1>
+    <p class="hero-sub">韧性承压的一年</p>
+    <p class="lead">2026 年，世界经济被两股相反的力量同时拉扯：一边是二月底爆发的伊朗战争和霍尔木兹海峡航运中断带来的能源冲击，一边是人工智能投资热潮带来的设备需求与贸易增长。国际货币基金组织（IMF）十月预测，全年全球增长 <b>3.1%</b>，比 2025 年慢 0.4 个百分点；通胀则从 4.1% 回升到 <b>4.7%</b>。</p>
+
+    <div class="hero-grid" id="overview">
+      <div class="hero-figure">
+        <div class="tile-label">2026 年全球 GDP（现价美元）</div>
+        <div class="hero-num"><span id="heroGdp">128.0</span><span class="hero-unit">万亿美元</span></div>
+        <div class="tile-note">IMF 估计，按市场汇率计；2025 年为 118.5 万亿美元</div>
+      </div>
+      <div class="tiles">
+        <div class="tile">
+          <div class="tile-label">实际 GDP 增速</div>
+          <div class="tile-val">3.1%</div>
+          <div class="tile-delta down">较 2025 年 −0.4 个百分点</div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">全球通胀率</div>
+          <div class="tile-val">4.7%</div>
+          <div class="tile-delta up-bad">较 2025 年 +0.6 个百分点</div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">原油价格（年均）</div>
+          <div class="tile-val">+41%</div>
+          <div class="tile-delta">IMF 假设均价约 95.7 美元/桶</div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">全球货物贸易量</div>
+          <div class="tile-val">+3.9%</div>
+          <div class="tile-delta">WTO 十月预测，三月时仅 1.9%</div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">全球公共债务</div>
+          <div class="tile-val">≈94%</div>
+          <div class="tile-delta">占 GDP，2025 年；约 2029 年达 100%</div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">美联储政策利率</div>
+          <div class="tile-val">4.00–4.25%</div>
+          <div class="tile-delta">12 月 9 日年内第二次加息</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-note">
+      <h2 class="h3">冰火两重天</h2>
+      <p class="muted">2026 年各地区实际 GDP 增速（%）。亚洲和非洲仍是增长最快的地区；中东和中亚直接承受战火，转为负增长。</p>
+      <div class="chart" id="chartRegions"></div>
+      <details class="dt"><summary>查看数据表</summary><div id="tblRegions"></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 长周期 ============ -->
+<section class="sec" id="long">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">01</span>
+      <div>
+        <h2>四十年的长曲线</h2>
+        <p class="sec-desc">1980 年以来的世界经济增长与通胀。灰色区域是 IMF 的预测（2026—2031 年）。把鼠标移到图上，可看每一年的数值和当年大事。</p>
+      </div>
+    </header>
+    <div class="controls" role="group" aria-label="长周期图表选项">
+      <div class="seg" id="longMetric">
+        <button type="button" data-v="growth" aria-pressed="true">实际增速</button>
+        <button type="button" data-v="infl" aria-pressed="false">通胀率</button>
+      </div>
+      <div class="seg" id="longRange">
+        <button type="button" data-v="1980" aria-pressed="true">1980 年起</button>
+        <button type="button" data-v="2000" aria-pressed="false">2000 年起</button>
+      </div>
+    </div>
+    <div class="chart tall" id="chartLong"></div>
+    <p class="note" id="longNote">1992—1994 年新兴市场的恶性通胀（主要来自转轨中的前苏联国家）会把纵轴拉得很高，选“2000 年起”可看清近年。</p>
+    <details class="dt"><summary>查看数据表</summary><div id="tblLong"></div></details>
+  </div>
+</section>
+
+<!-- ============ 02 地图 ============ -->
+<section class="sec" id="map">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">02</span>
+      <div>
+        <h2>一张地图看全球</h2>
+        <p class="sec-desc">选一个指标，把鼠标移到（或点按）国家和地区上查看详情。点选后右侧显示该经济体的完整数据。</p>
+      </div>
+    </header>
+    <div class="controls">
+      <div class="seg" id="mapMetric">
+        <button type="button" data-v="g26" aria-pressed="true">2026 增速</button>
+        <button type="button" data-v="g27" aria-pressed="false">2027 增速</button>
+        <button type="button" data-v="p26" aria-pressed="false">2026 通胀</button>
+        <button type="button" data-v="d26" aria-pressed="false">GDP 规模</button>
+      </div>
+    </div>
+    <div class="map-layout">
+      <div class="map-box">
+        <div class="map-svg" id="mapSvg"></div>
+        <div class="legend" id="mapLegend"></div>
+        <p class="note">地图边界来自 Natural Earth，仅为数据示意，不代表对任何领土问题的立场。</p>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 排行 ============ -->
+<section class="sec" id="rank">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">03</span>
+      <div>
+        <h2>近 200 个经济体排行</h2>
+        <p class="sec-desc">按 2026 年名义 GDP 排序。点表头可换排序方式，点一行可在地图上查看。</p>
+      </div>
+    </header>
+    <div class="controls">
+      <label class="search"><span class="sr">搜索经济体</span><input id="q" type="search" placeholder="搜索：如 越南、巴西" autocomplete="off"></label>
+      <div class="seg" id="rankFilter">
+        <button type="button" data-v="all" aria-pressed="true">全部</button>
+        <button type="button" data-v="g20" aria-pressed="false">G20 成员</button>
+        <button type="button" data-v="neg" aria-pressed="false">2026 负增长</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="rank" id="rankTable">
+        <thead>
+          <tr>
+            <th data-k="rank" class="num" scope="col"><button type="button">#</button></th>
+            <th data-k="n" scope="col"><button type="button">经济体</button></th>
+            <th data-k="d26" class="num" scope="col"><button type="button">2026 GDP</button></th>
+            <th data-k="share" class="num" scope="col"><button type="button">占全球</button></th>
+            <th data-k="g25" class="num" scope="col"><button type="button">增速 2025</button></th>
+            <th data-k="g26" class="num" scope="col"><button type="button">增速 2026</button></th>
+            <th data-k="g27" class="num" scope="col"><button type="button">增速 2027</button></th>
+            <th data-k="p26" class="num" scope="col"><button type="button">通胀 2026</button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="more"><button type="button" id="moreBtn" class="btn">展开全部</button></div>
+    <p class="note">GDP 为现价美元；增速为实际 GDP 年增长率；通胀为消费者价格年均涨幅。印度等少数经济体按财政年度统计。“—”表示 IMF 未提供数据。</p>
+  </div>
+</section>
+
+<!-- ============ 04 格局 ============ -->
+<section class="sec" id="shift">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">04</span>
+      <div>
+        <h2>此消彼长</h2>
+        <p class="sec-desc">世界经济的重心在半个世纪里如何移动。</p>
+      </div>
+    </header>
+
+    <div class="grid2">
+      <figure class="fig wide">
+        <figcaption><h3 class="h3">各方占全球名义 GDP 的份额</h3><p class="muted">1980—2031 年，%。中国从不足 3% 升到 2021 年的 18%，之后随汇率和增速放缓回落；欧盟份额长期下滑。</p></figcaption>
+        <div class="chart tall" id="chartShare"></div>
+        <details class="dt"><summary>查看数据表</summary><div id="tblShare"></div></details>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><h3 class="h3">中国经济规模相当于美国的百分之几</h3><p class="muted">名义 GDP 之比，美国 = 100。2021 年达到约 77% 的高点。</p></figcaption>
+        <div class="chart" id="chartRatio"></div>
+        <details class="dt"><summary>查看数据表</summary><div id="tblRatio"></div></details>
+      </figure>
+
+      <figure class="fig">
+        <figcaption><h3 class="h3">印度追赶日本和德国</h3><p class="muted">名义 GDP，万亿美元。按 IMF 预测，印度 2027 年超过日本，2031 年超过德国。</p></figcaption>
+        <div class="chart" id="chartRace"></div>
+        <details class="dt"><summary>查看数据表</summary><div id="tblRace"></div></details>
+      </figure>
+
+      <figure class="fig wide">
+        <figcaption><h3 class="h3">汇率之外：名义与购买力平价</h3><p class="muted">2026 年 GDP，万亿（美元 / 国际元）。按购买力平价（PPP）衡量物价差异后，中国、印度、俄罗斯、印尼的经济规模明显变大。美国的两种口径按定义相等。</p></figcaption>
+        <div class="chart" id="chartPPP"></div>
+        <details class="dt"><summary>查看数据表</summary><div id="tblPPP"></div></details>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 关键词 ============ -->
+<section class="sec" id="topics">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">05</span>
+      <div>
+        <h2>2026 年的六个关键词</h2>
+        <p class="sec-desc">读懂这一年，绕不开这几件事。</p>
+      </div>
+    </header>
+
+    <div class="topics">
+      <article class="topic wide">
+        <div class="topic-text">
+          <p class="topic-tag">关键词一</p>
+          <h3>霍尔木兹</h3>
+          <p>2 月 28 日美国和以色列对伊朗发动打击，伊朗以导弹、无人机和袭船回击，此前约占全球海运石油贸易四分之一的霍尔木兹海峡几乎停航。布伦特油价三月一度逼近每桶 120 美元，之后在停火、复战与谈判之间反复起落，12 月初仍在 90 美元上下。</p>
+          <p>海湾产油国首当其冲：IMF 预计科威特、伊拉克、卡塔尔、巴林 2026 年经济收缩超过 10%，沙特收缩 3.3%。IMF 的基线假设是海峡在 2027 年 3 月重新开放——所以右图里 2027 年会出现同样剧烈的反弹。</p>
+        </div>
+        <div class="topic-chart">
+          <h4 class="h4">海湾经济体实际增速（%）</h4>
+          <div class="chart" id="chartGulf"></div>
+          <details class="dt"><summary>查看数据表</summary><div id="tblGulf"></div></details>
+        </div>
+      </article>
+
+      <article class="topic wide">
+        <div class="topic-text">
+          <p class="topic-tag">关键词二</p>
+          <h3>AI 投资潮</h3>
+          <p>数据中心、芯片、服务器和配套电力的投资继续加速，成了今年对冲能源冲击的最大力量。世界贸易组织（WTO）十月把 2026 年货物贸易量增速预测从 1.9% 翻倍上调到 3.9%，并指出上半年货物贸易增长中近一半来自 AI 相关产品。</p>
+          <p>受益最明显的是芯片和电子供应链上的经济体：IMF 预计中国台湾今年增长 10.7%，韩国因半导体需求被上调到 3.3%。IMF 同时提醒，AI 相关的借贷扩张本身也是新的风险来源。</p>
+        </div>
+        <div class="topic-chart">
+          <h4 class="h4">电子与芯片供应链上的经济体，2026 年增速（%）</h4>
+          <div class="chart" id="chartAI"></div>
+          <details class="dt"><summary>查看数据表</summary><div id="tblAI"></div></details>
+        </div>
+      </article>
+
+      <article class="topic">
+        <p class="topic-tag">关键词三</p>
+        <h3>关税与法院</h3>
+        <p>2 月 20 日，美国最高法院以 6 比 3 裁定《国际紧急经济权力法》（IEEPA）不授权总统征收关税，2025 年以来的“对等关税”大部分失效。多家机构估计，美国平均有效关税税率由此从约 17% 降到 9% 左右；政府随后改用其他法律条款加征临时关税，退税问题悬而未决。</p>
+        <div class="big-pair"><div><span class="bp-num">≈17%</span><span class="bp-lab">裁决前</span></div><div class="bp-arrow" aria-hidden="true">→</div><div><span class="bp-num">≈9%</span><span class="bp-lab">裁决后（未计新加征）</span></div></div>
+      </article>
+
+      <article class="topic">
+        <p class="topic-tag">关键词四</p>
+        <h3>通胀回潮</h3>
+        <p>油价上涨把全球通胀从 4.1% 推回 4.7%。IMF 预计美国和欧元区的核心通胀要到 2028 年年中才回到 2%。美联储在 2025 年连续降息后，今年转向加息：12 月 9 日把联邦基金利率上调到 4.00%—4.25%，并预示 2027 年可能再加息两次。</p>
+        <div class="big-pair"><div><span class="bp-num">4.1%</span><span class="bp-lab">2025 年全球通胀</span></div><div class="bp-arrow" aria-hidden="true">→</div><div><span class="bp-num">4.7%</span><span class="bp-lab">2026 年</span></div></div>
+      </article>
+
+      <article class="topic">
+        <p class="topic-tag">关键词五</p>
+        <h3>债务高墙</h3>
+        <p>IMF《财政监测报告》显示，2025 年全球政府债务已接近 GDP 的 94%，照目前轨迹将在 2029 年达到 100%——这是二战结束以来才见过的水平。四年里，利息支出从全球 GDP 的 2% 升到近 3%；战争带来的能源补贴又添了一层压力。</p>
+        <div class="big-pair"><div><span class="bp-num">≈94%</span><span class="bp-lab">2025 年</span></div><div class="bp-arrow" aria-hidden="true">→</div><div><span class="bp-num">100%</span><span class="bp-lab">2029 年（预测）</span></div></div>
+      </article>
+
+      <article class="topic">
+        <p class="topic-tag">关键词六</p>
+        <h3>中国：外需强、内需弱</h3>
+        <p>IMF 预计中国 2026 年增长 4.5%、2027 年 4.0%，处在官方“4.5%—5%”目标区间的下沿。出口依旧强劲，但房地产调整、消费疲软和投资放缓拖累内需，高油价又雪上加霜。全年消费者价格预计只涨 1.0%，名义 GDP 约 21.5 万亿美元，占全球 16.8%。</p>
+        <div class="big-pair"><div><span class="bp-num">4.5%</span><span class="bp-lab">2026 年增速</span></div><div class="bp-arrow" aria-hidden="true">→</div><div><span class="bp-num">4.0%</span><span class="bp-lab">2027 年（预测）</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 大事记 ============ -->
+<section class="sec" id="timeline">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">06</span>
+      <div>
+        <h2>2026 大事记</h2>
+        <p class="sec-desc">影响全球经济走向的节点。</p>
+      </div>
+    </header>
+    <ol class="tl">
+      <li><time>2 月 20 日</time><div><b>美国最高法院否决 IEEPA 关税。</b>以 6 比 3 裁定总统无权依据该法征收关税，大部分“对等关税”随之失效。</div></li>
+      <li><time>2 月 28 日</time><div><b>伊朗战争爆发。</b>美国和以色列打击伊朗，伊朗报复并威胁过往船只，霍尔木兹海峡航运几乎中断。</div></li>
+      <li><time>3 月</time><div><b>油价冲击。</b>布伦特原油一度逼近每桶 120 美元，离 2008 年 147 美元的历史高点不远。</div></li>
+      <li><time>4 月上旬</time><div><b>停火。</b>交战方达成停火，油价回落；但海峡通航始终没有恢复正常。</div></li>
+      <li><time>7 月</time><div><b>“对等封锁”。</b>伊朗和美国先后宣布封锁海峡，脆弱的停火名存实亡。</div></li>
+      <li><time>8 月 30 日</time><div><b>战事再起。</b>重新开打前一周，海峡日通过量曾回升到约 800 万—900 万桶，随后再度骤降。</div></li>
+      <li><time>9 月</time><div><b>油价重回 100 美元以上。</b>布伦特在 9 月下旬一度升到约 108 美元。</div></li>
+      <li><time>10 月 8 日</time><div><b>WTO 上调贸易预测。</b>2026 年货物贸易量增速预测从 1.9% 上调到 3.9%，主要推手是 AI 相关投资。</div></li>
+      <li><time>10 月 13 日</time><div><b>IMF 发布《世界经济展望》。</b>在曼谷年会上把 2026 年全球增长预测上调 0.1 个百分点到 3.1%，并警告风险偏向下行。</div></li>
+      <li><time>10 月中旬</time><div><b>IMF《财政监测报告》。</b>全球公共债务将在 2029 年前后达到 GDP 的 100%。</div></li>
+      <li><time>12 月 7 日</time><div><b>油价跌破 90 美元。</b>市场对供应过剩的担忧一度压过了海峡袭船事件。</div></li>
+      <li><time>12 月 9 日</time><div><b>美联储加息。</b>联邦基金利率上调 25 个基点至 4.00%—4.25%，为年内第二次加息。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 07 数据 ============ -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">07</span>
+      <div>
+        <h2>数据与方法</h2>
+        <p class="sec-desc">所有数字都有出处。下载离线版后，双击 index.html 即可在没有网络时使用。</p>
+      </div>
+    </header>
+    <div class="about-grid">
+      <div>
+        <h3 class="h3">口径说明</h3>
+        <ul class="plain">
+          <li><b>版本：</b>经济数据为 IMF《世界经济展望》2026 年 10 月数据库（经 IMF DataMapper 接口于 2026 年 12 月 12 日读取）。2026 年起为 IMF 估计或预测，之后会随新版本修订。</li>
+          <li><b>名义 GDP：</b>现价美元，按市场汇率折算，受汇率波动影响很大。</li>
+          <li><b>增速：</b>实际 GDP（剔除价格因素）年增长率。</li>
+          <li><b>通胀：</b>消费者价格指数的年平均涨幅。</li>
+          <li><b>购买力平价：</b>以国际元计，消除各国物价水平差异；本页只列出了部分经济体。</li>
+          <li><b>分组：</b>“发达经济体”“新兴市场和发展中经济体”等地区汇总由 IMF 计算。</li>
+          <li><b>名称：</b>IMF 单列的中国台湾、中国香港、中国澳门按地区列示。</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h3">来源</h3>
+        <ul class="plain sources">
+          <li>国际货币基金组织：《世界经济展望》，2026 年 10 月（Resilience under Strain, Urgent Choices）及 IMF DataMapper</li>
+          <li>国际货币基金组织：《财政监测报告》，2026 年 4 月与 10 月</li>
+          <li>世界贸易组织：《全球贸易展望与统计》，2026 年 10 月更新</li>
+          <li>美国联邦储备委员会：FOMC 声明，2026 年 12 月 9 日</li>
+          <li>关税估计：耶鲁大学预算实验室、安永等机构，2026 年 2 月</li>
+          <li>地缘与油价事件：布鲁金斯学会、路透社等公开报道</li>
+          <li>地图：Natural Earth 1:110m（公有领域），经 world-atlas 打包</li>
+          <li>字体：思源宋体 / 思源黑体（Noto Serif SC / Noto Sans SC），SIL OFL 1.1</li>
+        </ul>
+        <p class="muted small">本站为非官方的数据整理与可视化，不构成投资建议。如发现数字与原始来源不符，以原始来源为准，欢迎在 GitHub 提交 issue。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>世界经济 · 2026 年度数据报告</span>
+    <span><a href="https://github.com/wanglu2016/shijie-jingji">GitHub 源代码</a> · <a href="https://github.com/wanglu2016/shijie-jingji/raw/main/download/shijie-jingji-site.zip">下载离线版</a></span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script src="assets/data/data.js"></script>
+<script src="assets/data/map.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

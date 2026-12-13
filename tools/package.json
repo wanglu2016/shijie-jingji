@@ -1,0 +1,12 @@
+{
+  "name": "shijie-jingji-tools",
+  "private": true,
+  "description": "生成地图路径数据的构建脚本依赖",
+  "type": "module",
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "i18n-iso-countries": "^7.14.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
