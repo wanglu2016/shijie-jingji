@@ -25,7 +25,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "fontsrc", "noto-cjk")
 OUT = os.path.join(ROOT, "assets", "fonts")
 
-TEXT_FILES = ["index.html", "assets/js/app.js", "assets/data/data.js", "assets/css/style.css"]
+import glob
+
+
+def text_files():
+    files = glob.glob(os.path.join(ROOT, "*.html"))
+    files += glob.glob(os.path.join(ROOT, "assets", "js", "*.js"))
+    files += glob.glob(os.path.join(ROOT, "assets", "data", "*.js"))
+    files += [os.path.join(ROOT, "assets", "css", "style.css")]
+    return [os.path.relpath(f, ROOT) for f in files]
 
 
 def read(p):
@@ -39,7 +47,7 @@ def decode_js_escapes(s):
 
 
 def main():
-    all_text = "".join(decode_js_escapes(read(p)) for p in TEXT_FILES)
+    all_text = "".join(decode_js_escapes(read(p)) for p in text_files())
     ascii_ = "".join(chr(c) for c in range(0x20, 0x7F))
     extra = "−—–～≥≤≈→←↑↓▲▼·“”‘’（）《》，。：；、？！…％×＋　"
     chars = set(all_text) | set(ascii_) | set(extra)
@@ -47,7 +55,7 @@ def main():
     full = "".join(sorted(chars))
 
     # 宋体粗黑（900）只用于大标题：封面标题、章节标题、章节号、关键词标题
-    html = read("index.html")
+    html = "".join(read(os.path.relpath(f, ROOT)) for f in glob.glob(os.path.join(ROOT, "*.html")))
     heads = []
     heads += re.findall(r'<h1[^>]*>(.*?)</h1>', html, re.S)
     heads += re.findall(r'<h2>(.*?)</h2>', html, re.S)

@@ -1,0 +1,164 @@
+<!--title: 黄金 · 世界经济 2026-->
+<!--desc: 2026 年的黄金：1 月冲上 5,595 美元的历史新高，战争中却一路下跌；央行越跌越买，中国央行连续 25 个月增持。近两百年金价、金油比与金价计算器。-->
+<!--scripts: assets/data/gold.js assets/js/gold.js-->
+<section class="hero sub" id="top">
+  <div class="wrap">
+    <p class="kicker">世界经济 · 2026 专题</p>
+    <h1 class="hero-title">黄金</h1>
+    <p class="hero-sub">冲上 5,595 美元之后</p>
+    <p class="lead">1 月 29 日，现货金价盘中触及 <b>5,594.82 美元/盎司</b>的历史新高，随后两个交易日暴跌超过 13%，是几十年来最陡的两日跌幅。更反常的是二月底战争爆发之后：油价推高通胀，美联储由降息转向加息，美债收益率升到 5% 上下，避险资金并没有涌向黄金，金价反而一路走低。11 月月均价跌到约 <b>3,821 美元</b>，比 2 月的高点回落近四分之一。央行却越跌越买。</p>
+
+    <div class="tiles tiles-6" id="auTiles"></div>
+
+    <nav class="toc" aria-label="本页目录">
+      <a href="#recent">三年行情</a><a href="#rates">利率与金价</a><a href="#long">近两百年</a><a href="#cb">央行在买</a><a href="#ratio">金油比</a><a href="#calc">计算器</a><a href="#about">数据</a>
+    </nav>
+  </div>
+</section>
+
+<section class="sec" id="recent">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">01</span>
+      <div>
+        <h2>三年行情</h2>
+        <p class="sec-desc">月均价。可以切换成国内更常用的“人民币/克”（按当月人民币汇率折算，不含加工费、税费和商家溢价）。</p>
+      </div>
+    </header>
+    <div class="controls">
+      <div class="seg" id="auUnit">
+        <button type="button" data-v="usd" aria-pressed="true">美元/盎司</button>
+        <button type="button" data-v="rmb" aria-pressed="false">人民币/克</button>
+      </div>
+    </div>
+    <div class="chart tall" id="chartRecent"></div>
+    <details class="dt"><summary>查看数据表</summary><div id="tblRecent"></div></details>
+    <p class="note">月均价会抹平单日的高点：1 月 29 日盘中的 5,594.82 美元在月均价里体现不出来，月均价的最高点是 2 月的 5,020 美元。</p>
+  </div>
+</section>
+
+<section class="sec" id="rates">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">02</span>
+      <div>
+        <h2>利率上去，金价下来</h2>
+        <p class="sec-desc">黄金本身不付利息。持有现金和债券的回报越高，持有黄金的“机会成本”就越大。2026 年美国 10 年期国债收益率从 4.1% 升到 5% 上下，金价同期下跌。</p>
+      </div>
+    </header>
+    <div class="mini-grid">
+      <figure class="fig">
+        <figcaption><h3 class="h3">金价</h3><p class="muted">美元/盎司，月均价</p></figcaption>
+        <div class="chart" id="chartGoldMini"></div>
+      </figure>
+      <figure class="fig">
+        <figcaption><h3 class="h3">美国 10 年期国债收益率</h3><p class="muted">%，月均值</p></figcaption>
+        <div class="chart" id="chartY10"></div>
+      </figure>
+    </div>
+    <div class="callout">晨星援引的数据显示，黄金从 1 月的纪录高位下跌期间，黄金 ETF 投资者仍在持续买入，抛售主要来自期货市场；金价太高也让首饰需求明显走弱。</div>
+  </div>
+</section>
+
+<section class="sec" id="long">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">03</span>
+      <div>
+        <h2>近两百年金价</h2>
+        <p class="sec-desc">1833 年以来的月度金价，美元/盎司（名义价格）。长期价格建议用对数坐标看：同样的高度代表同样的涨跌百分比。</p>
+      </div>
+    </header>
+    <div class="controls">
+      <div class="seg" id="longScale">
+        <button type="button" data-v="log" aria-pressed="true">对数坐标</button>
+        <button type="button" data-v="lin" aria-pressed="false">普通坐标</button>
+      </div>
+      <div class="seg" id="longFrom">
+        <button type="button" data-v="1833" aria-pressed="true">1833 年起</button>
+        <button type="button" data-v="1971" aria-pressed="false">1971 年起</button>
+      </div>
+    </div>
+    <div class="chart tall" id="chartLong"></div>
+  </div>
+</section>
+
+<section class="sec" id="cb">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">04</span>
+      <div>
+        <h2>央行在买</h2>
+        <p class="sec-desc">2022 年以来，全球央行每年净买入黄金近千吨甚至更多，是此前十余年平均水平的两倍左右。据世界黄金协会统计，2026 年第三季度央行净购金 321 吨，同比增长 42%。</p>
+      </div>
+    </header>
+    <div class="grid2">
+      <figure class="fig">
+        <figcaption><h3 class="h3">全球央行年度净购金量</h3><p class="muted">吨。虚线为 2010—2021 年的年均水平（473 吨）。</p></figcaption>
+        <div class="chart" id="chartCB"></div>
+        <details class="dt"><summary>查看数据表</summary><div id="tblCB"></div></details>
+      </figure>
+      <figure class="fig">
+        <figcaption><h3 class="h3">官方黄金储备最多的国家和机构</h3><p class="muted">吨，2026 年 11 月前后的最新公布值。</p></figcaption>
+        <div class="chart" id="chartHold"></div>
+        <details class="dt"><summary>查看数据表</summary><div id="tblHold"></div></details>
+      </figure>
+    </div>
+    <div class="callout"><b>中国央行：</b>截至 2026 年 11 月底，中国人民银行连续 25 个月增持黄金，今年前 11 个月净增约 149 吨，储备达到 2,455 吨，超过意大利和法国最新公布的数字，成为仅次于美国、德国的第三大国家持有者（国际货币基金组织另持有约 2,814 吨）。即便如此，黄金在中国外汇储备中的占比仍只有 8% 左右。</div>
+  </div>
+</section>
+
+<section class="sec" id="ratio">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">05</span>
+      <div>
+        <h2>金油比：一盎司黄金换几桶油</h2>
+        <p class="sec-desc">金价 ÷ 布伦特油价（月均）。1987 年以来平均约 20 桶。数值越高，说明黄金相对石油越贵。</p>
+      </div>
+    </header>
+    <div class="chart" id="chartRatio"></div>
+    <p class="note">2026 年油价飙升让金油比从 1 月的约 71 桶跌到 10 月的约 33 桶，但仍高于长期平均——黄金此前涨得实在太多了。</p>
+  </div>
+</section>
+
+<section class="sec" id="calc">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">06</span>
+      <div>
+        <h2>金价计算器</h2>
+        <p class="sec-desc">按最新月均价和人民币汇率估算一定重量黄金的国际价值。</p>
+      </div>
+    </header>
+    <div class="calc">
+      <div class="calc-row">
+        <label>重量<input id="auAmt" type="number" inputmode="decimal" value="10" min="0" step="any"></label>
+        <label>单位<select id="auUnitSel">
+          <option value="g">克</option>
+          <option value="oz">金衡盎司</option>
+          <option value="kg">千克</option>
+          <option value="liang">市两（50 克）</option>
+        </select></label>
+      </div>
+      <div class="calc-out" id="auOut" aria-live="polite"></div>
+      <div class="calc-note" id="auNote"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">07</span>
+      <div><h2>数据与说明</h2></div>
+    </header>
+    <ul class="plain">
+      <li><b>金价：</b>1960 年起为世界银行“粉红单”（Pink Sheet）月均价，1833—1959 年为 Timothy Green 整理的历史金价，由开源数据仓库 datasets/gold-prices 整理。数据截至 <span id="auLast"></span>。</li>
+      <li><b>单日高点：</b>1 月 29 日现货金价 5,594.82 美元（路透社）。</li>
+      <li><b>人民币/克：</b>金价 × 当月人民币兑美元月均汇率（美联储 H.10）÷ 31.1035；1 金衡盎司 = 31.1035 克。</li>
+      <li><b>美国 10 年期国债收益率：</b>datasets/bond-yields-us-10y（来源为美联储），月度。</li>
+      <li><b>央行购金与储备：</b>世界黄金协会（WGC）《黄金需求趋势》及其对各国央行数据的整理；中国数据来自国家外汇管理局。2022 年的数字 WGC 后来修订为约 1,082 吨，此处采用最新版本。</li>
+    </ul>
+  </div>
+</section>

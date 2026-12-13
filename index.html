@@ -31,19 +31,16 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#top" aria-label="世界经济 首页">
+    <a class="brand" href="index.html" aria-label="世界经济 首页">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="1.8"><circle cx="16" cy="16" r="9.5"/><ellipse cx="16" cy="16" rx="4.2" ry="9.5"/><path d="M6.8 12.5h18.4M6.8 19.5h18.4"/></g></svg>
       <span class="brand-text">世界经济</span><span class="brand-year">2026</span>
     </a>
-    <nav class="nav" aria-label="章节">
-      <a href="#overview">总览</a>
-      <a href="#long">长周期</a>
-      <a href="#map">地图</a>
-      <a href="#rank">排行</a>
-      <a href="#shift">格局</a>
-      <a href="#topics">关键词</a>
-      <a href="#timeline">大事记</a>
-      <a href="#about">数据</a>
+    <nav class="nav" aria-label="页面">
+      <a href="index.html" aria-current="page">总览</a>
+      <a href="huilv.html">汇率</a>
+      <a href="maoyi.html">贸易</a>
+      <a href="shiyou.html">石油</a>
+      <a href="huangjin.html">黄金</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色/浅色">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
@@ -101,9 +98,18 @@
       </div>
     </div>
 
+    <div class="snap-wrap">
+      <div class="snap-head"><h2 class="h3">市场速览</h2><span class="muted small">点卡片进入专题页</span></div>
+      <div class="snap" id="snap"></div>
+    </div>
+
+    <nav class="toc" aria-label="本页目录">
+      <a href="#long">长周期</a><a href="#map">地图</a><a href="#rank">排行</a><a href="#shift">格局</a><a href="#topics">关键词</a><a href="#timeline">大事记</a><a href="#about">数据</a>
+    </nav>
+
     <div class="split-note">
       <h2 class="h3">冰火两重天</h2>
-      <p class="muted">2026 年各地区实际 GDP 增速（%）。亚洲和非洲仍是增长最快的地区；中东和中亚直接承受战火，转为负增长。</p>
+      <p class="muted">2026 年各地区实际 GDP 增速（%，IMF 估计）。亚洲和非洲仍是增长最快的地区；中东和中亚直接承受战火，转为负增长。</p>
       <div class="chart" id="chartRegions"></div>
       <details class="dt"><summary>查看数据表</summary><div id="tblRegions"></div></details>
     </div>
@@ -143,15 +149,15 @@
       <span class="sec-no">02</span>
       <div>
         <h2>一张地图看全球</h2>
-        <p class="sec-desc">选一个指标，把鼠标移到（或点按）国家和地区上查看详情。点选后右侧显示该经济体的完整数据。</p>
+        <p class="sec-desc">选一个指标，把鼠标移到（或点按）国家和地区上查看详情。点选后右侧显示该经济体的完整数据。2026、2027 年的正式统计还没出来，这里是 IMF 十月的估计和预测。</p>
       </div>
     </header>
     <div class="controls">
       <div class="seg" id="mapMetric">
-        <button type="button" data-v="g26" aria-pressed="true">2026 增速</button>
-        <button type="button" data-v="g27" aria-pressed="false">2027 增速</button>
-        <button type="button" data-v="p26" aria-pressed="false">2026 通胀</button>
-        <button type="button" data-v="d26" aria-pressed="false">GDP 规模</button>
+        <button type="button" data-v="g26" aria-pressed="true">2026 增速（估计）</button>
+        <button type="button" data-v="g27" aria-pressed="false">2027 增速（预测）</button>
+        <button type="button" data-v="p26" aria-pressed="false">2026 通胀（估计）</button>
+        <button type="button" data-v="d26" aria-pressed="false">GDP 规模（2026 估计）</button>
       </div>
     </div>
     <div class="map-layout">
@@ -189,19 +195,19 @@
           <tr>
             <th data-k="rank" class="num" scope="col"><button type="button">#</button></th>
             <th data-k="n" scope="col"><button type="button">经济体</button></th>
-            <th data-k="d26" class="num" scope="col"><button type="button">2026 GDP</button></th>
+            <th data-k="d26" class="num" scope="col"><button type="button">2026 GDP*</button></th>
             <th data-k="share" class="num" scope="col"><button type="button">占全球</button></th>
             <th data-k="g25" class="num" scope="col"><button type="button">增速 2025</button></th>
-            <th data-k="g26" class="num" scope="col"><button type="button">增速 2026</button></th>
-            <th data-k="g27" class="num" scope="col"><button type="button">增速 2027</button></th>
-            <th data-k="p26" class="num" scope="col"><button type="button">通胀 2026</button></th>
+            <th data-k="g26" class="num" scope="col"><button type="button">增速 2026*</button></th>
+            <th data-k="g27" class="num" scope="col"><button type="button">增速 2027**</button></th>
+            <th data-k="p26" class="num" scope="col"><button type="button">通胀 2026*</button></th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
     </div>
     <div class="more"><button type="button" id="moreBtn" class="btn">展开全部</button></div>
-    <p class="note">GDP 为现价美元；增速为实际 GDP 年增长率；通胀为消费者价格年均涨幅。印度等少数经济体按财政年度统计。“—”表示 IMF 未提供数据。</p>
+    <p class="note">* IMF 估计：今年快过完了，但各国全年数据要到 2027 年初才陆续公布，之后还会修订。** IMF 预测。GDP 为现价美元；增速为实际 GDP 年增长率；通胀为消费者价格年均涨幅。印度等少数经济体按财政年度统计（印度的“2026 年”指 2026 年 4 月至 2027 年 3 月）。“—”表示 IMF 未提供数据。</p>
   </div>
 </section>
 
@@ -260,7 +266,7 @@
         <div class="topic-text">
           <p class="topic-tag">关键词一</p>
           <h3>霍尔木兹</h3>
-          <p>2 月 28 日美国和以色列对伊朗发动打击，伊朗以导弹、无人机和袭船回击，此前约占全球海运石油贸易四分之一的霍尔木兹海峡几乎停航。布伦特油价三月一度逼近每桶 120 美元，之后在停火、复战与谈判之间反复起落，12 月初仍在 90 美元上下。</p>
+          <p>2 月 28 日美国和以色列对伊朗发动打击，伊朗以导弹、无人机和袭船回击，此前约占全球海运石油贸易四分之一的霍尔木兹海峡几乎停航。布伦特期货三月一度逼近每桶 120 美元，即期交割的现货价格 4 月 7 日更冲到 138 美元（EIA 口径）；此后油价在停火、复战与谈判之间反复起落，12 月初期货在 90 美元上下，现货仍在 95—100 美元。</p>
           <p>海湾产油国首当其冲：IMF 预计科威特、伊拉克、卡塔尔、巴林 2026 年经济收缩超过 10%，沙特收缩 3.3%。IMF 的基线假设是海峡在 2027 年 3 月重新开放——所以右图里 2027 年会出现同样剧烈的反弹。</p>
         </div>
         <div class="topic-chart">
@@ -328,15 +334,15 @@
     <ol class="tl">
       <li><time>2 月 20 日</time><div><b>美国最高法院否决 IEEPA 关税。</b>以 6 比 3 裁定总统无权依据该法征收关税，大部分“对等关税”随之失效。</div></li>
       <li><time>2 月 28 日</time><div><b>伊朗战争爆发。</b>美国和以色列打击伊朗，伊朗报复并威胁过往船只，霍尔木兹海峡航运几乎中断。</div></li>
-      <li><time>3 月</time><div><b>油价冲击。</b>布伦特原油一度逼近每桶 120 美元，离 2008 年 147 美元的历史高点不远。</div></li>
+      <li><time>3 月</time><div><b>油价冲击。</b>布伦特期货一度逼近每桶 120 美元；现货价格 4 月 7 日升至 138 美元，与期货的价差一度超过 25 美元。</div></li>
       <li><time>4 月上旬</time><div><b>停火。</b>交战方达成停火，油价回落；但海峡通航始终没有恢复正常。</div></li>
       <li><time>7 月</time><div><b>“对等封锁”。</b>伊朗和美国先后宣布封锁海峡，脆弱的停火名存实亡。</div></li>
       <li><time>8 月 30 日</time><div><b>战事再起。</b>重新开打前一周，海峡日通过量曾回升到约 800 万—900 万桶，随后再度骤降。</div></li>
-      <li><time>9 月</time><div><b>油价重回 100 美元以上。</b>布伦特在 9 月下旬一度升到约 108 美元。</div></li>
+      <li><time>9 月</time><div><b>油价重回 100 美元以上。</b>布伦特期货 9 月下旬一度升到约 108 美元；现货 10 月均价高达 124 美元。</div></li>
       <li><time>10 月 8 日</time><div><b>WTO 上调贸易预测。</b>2026 年货物贸易量增速预测从 1.9% 上调到 3.9%，主要推手是 AI 相关投资。</div></li>
       <li><time>10 月 13 日</time><div><b>IMF 发布《世界经济展望》。</b>在曼谷年会上把 2026 年全球增长预测上调 0.1 个百分点到 3.1%，并警告风险偏向下行。</div></li>
       <li><time>10 月中旬</time><div><b>IMF《财政监测报告》。</b>全球公共债务将在 2029 年前后达到 GDP 的 100%。</div></li>
-      <li><time>12 月 7 日</time><div><b>油价跌破 90 美元。</b>市场对供应过剩的担忧一度压过了海峡袭船事件。</div></li>
+      <li><time>12 月 7 日</time><div><b>布伦特期货跌破 90 美元。</b>市场对供应过剩的担忧一度压过了海峡袭船事件，但现货仍在 95 美元以上。</div></li>
       <li><time>12 月 9 日</time><div><b>美联储加息。</b>联邦基金利率上调 25 个基点至 4.00%—4.25%，为年内第二次加息。</div></li>
     </ol>
   </div>
@@ -373,7 +379,7 @@
           <li>世界贸易组织：《全球贸易展望与统计》，2026 年 10 月更新</li>
           <li>美国联邦储备委员会：FOMC 声明，2026 年 12 月 9 日</li>
           <li>关税估计：耶鲁大学预算实验室、安永等机构，2026 年 2 月</li>
-          <li>地缘与油价事件：布鲁金斯学会、路透社等公开报道</li>
+          <li>地缘与油价事件：布鲁金斯学会、路透社、美国能源信息署等公开报道</li>
           <li>地图：Natural Earth 1:110m（公有领域），经 world-atlas 打包</li>
           <li>字体：思源宋体 / 思源黑体（Noto Serif SC / Noto Sans SC），SIL OFL 1.1</li>
         </ul>
@@ -387,7 +393,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>世界经济 · 2026 年度数据报告</span>
+    <span>世界经济 · 2026 年度数据报告 · <a href="huilv.html">汇率</a> · <a href="maoyi.html">贸易</a> · <a href="shiyou.html">石油</a> · <a href="huangjin.html">黄金</a></span>
     <span><a href="https://github.com/wanglu2016/shijie-jingji">GitHub 源代码</a> · <a href="https://github.com/wanglu2016/shijie-jingji/raw/main/download/shijie-jingji-site.zip">下载离线版</a></span>
   </div>
 </footer>
@@ -396,6 +402,8 @@
 
 <script src="assets/data/data.js"></script>
 <script src="assets/data/map.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/data/snapshot.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/home.js"></script>
 </body>
 </html>

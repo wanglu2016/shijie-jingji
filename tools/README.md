@@ -31,7 +31,35 @@ https://www.imf.org/external/datamapper/api/v1/PPPGDP
 
 中文名称和 G20 名单写在 `build_data.py` 里。
 
-## 2. 世界地图 → `assets/data/map.js`
+## 2. 汇率、石油、黄金、贸易数据 → `assets/data/fx.js` 等
+
+```bash
+mkdir -p ../ds
+for r in exchange-rates oil-prices gold-prices bond-yields-us-10y; do
+  git clone --depth 1 https://github.com/datasets/$r ../ds/$r
+done
+python3 tools/build_markets.py ../ds
+```
+
+| 输出 | 内容 | 来源 |
+|---|---|---|
+| `fx.js` | 21 种货币对美元汇率（2016 年前月均、2016—2024 年每周、2025 年起每日）、今年涨跌、按 DXY 公式复算的美元指数 | 美联储 H.10（经 FRED） |
+| `oil.js` | 布伦特、WTI 现货价格（2025 年前周均、之后每日）、年均价、价差 | 美国能源信息署 |
+| `gold.js` | 1833 年以来月度金价、人民币/克、美国 10 年期收益率、金油比 | 世界银行 Pink Sheet 等 |
+| `trade.js` | 经常账户（`tools/raw/BCA.txt`）与 WTO、海关、关税等手工整理的数据（`tools/raw/trade_wto.json`，内含来源说明） | IMF、WTO 等 |
+| `snapshot.js` | 首页“市场速览”的几个数字 | 以上各项 |
+
+这几个 datasets 仓库由 GitHub Actions 定期自动更新，重跑脚本即可得到最新数据；页面上写死的文字（如“截至 12 月 8 日”）需要同步修改。
+
+## 3. 专题页 → `huilv.html` 等
+
+```bash
+python3 tools/build_pages.py
+```
+
+四个专题页的正文写在 `tools/pages/*.html`，脚本统一套上页头、顶栏和页脚。首页 `index.html` 手工维护。
+
+## 4. 世界地图 → `assets/data/map.js`
 
 ```bash
 cd tools && npm install && cd ..
@@ -40,7 +68,7 @@ node tools/build_map.mjs
 
 用 world-atlas 的 Natural Earth 1:110m 国界，按 Equal Earth 等面积投影预先算成 SVG 路径（去掉南极洲），并把 ISO 数字代码对应到 IMF 的三字母代码。
 
-## 3. 字体 → `assets/fonts/*.woff2`
+## 5. 字体 → `assets/fonts/*.woff2`
 
 ```bash
 pip install fonttools brotli
@@ -53,19 +81,19 @@ cd -
 python3 tools/build_fonts.py ../fontsrc/noto-cjk
 ```
 
-脚本收集 `index.html`、`app.js`、`data.js`、`style.css` 里出现的全部字符，裁剪出只含这些字的 woff2。**改了页面文字或经济体名称后要重跑**，否则新字会退回系统字体。
+脚本收集所有页面（*.html）、脚本和数据文件里出现的全部字符，裁剪出只含这些字的 woff2。**改了页面文字或经济体名称后要重跑**，否则新字会退回系统字体。
 
-## 4. 离线包 → `download/shijie-jingji-site.zip`
+## 6. 离线包 → `download/shijie-jingji-site.zip`
 
 ```bash
 python3 tools/build_zip.py
 ```
 
-把 `index.html`、`assets/`、`README.md` 和“使用说明.txt”打包。
+把所有页面（*.html）、`assets/`、`README.md` 和“使用说明.txt”打包。
 
 ## 建议的更新顺序
 
-1. 更新 `tools/raw/` → `build_data.py`
-2. 改页面文字（`index.html` 里的数字描述、关键词、大事记）
+1. 更新 `tools/raw/` → `build_data.py`；更新 datasets → `build_markets.py`
+2. 改页面文字（`index.html`、`tools/pages/*.html`）→ `build_pages.py`
 3. `build_fonts.py`
 4. `build_zip.py`

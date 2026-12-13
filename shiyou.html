@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>石油 · 世界经济 2026</title>
+<meta name="description" content="2026 年的石油：霍尔木兹海峡几乎停航，布伦特现货一度冲到 138 美元。每日油价、现货与期货的分裂、四十年油价长卷与年均价。">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="石油 · 世界经济 2026">
+<meta property="og:description" content="2026 年的石油：霍尔木兹海峡几乎停航，布伦特现货一度冲到 138 美元。每日油价、现货与期货的分裂、四十年油价长卷与年均价。">
+<meta property="og:image" content="https://wanglu2016.github.io/shijie-jingji/assets/img/og.png">
+<meta property="og:url" content="https://wanglu2016.github.io/shijie-jingji/shiyou.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("we-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="世界经济 首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="1.8"><circle cx="16" cy="16" r="9.5"/><ellipse cx="16" cy="16" rx="4.2" ry="9.5"/><path d="M6.8 12.5h18.4M6.8 19.5h18.4"/></g></svg>
+      <span class="brand-text">世界经济</span><span class="brand-year">2026</span>
+    </a>
+    <nav class="nav" aria-label="页面">
+      <a href="index.html">总览</a>
+      <a href="huilv.html">汇率</a>
+      <a href="maoyi.html">贸易</a>
+      <a href="shiyou.html" aria-current="page">石油</a>
+      <a href="huangjin.html">黄金</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色/浅色">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero sub" id="top">
+  <div class="wrap">
+    <p class="kicker">世界经济 · 2026 专题</p>
+    <h1 class="hero-title">石油</h1>
+    <p class="hero-sub">霍尔木兹海峡的一年</p>
+    <p class="lead">2 月 28 日战争爆发前，布伦特原油现货在每桶 70 美元上下。霍尔木兹海峡几乎停航之后，油价在五周内翻了近一倍：4 月 7 日现货升到 <b>138.21 美元</b>，是 2008 年以来的最高点。此后停火、封锁、复战轮番上演，油价两度冲高、两度回落。截至 12 月 8 日，今年布伦特现货均价约 <b>96.4 美元</b>，比 2025 年高出约四成。</p>
+
+    <div class="tiles tiles-6" id="oilTiles"></div>
+
+    <nav class="toc" aria-label="本页目录">
+      <a href="#y2026">2026 走势</a><a href="#spread">两个油价</a><a href="#long">四十年</a><a href="#annual">年均价</a><a href="#hormuz">海峡与海湾</a><a href="#about">数据</a>
+    </nav>
+  </div>
+</section>
+
+<section class="sec" id="y2026">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">01</span>
+      <div>
+        <h2>一年里的过山车</h2>
+        <p class="sec-desc">布伦特与 WTI 原油现货价格，美元/桶，每日。圆点标出的是影响油价的关键事件，把鼠标移上去可看详情。</p>
+      </div>
+    </header>
+    <div class="controls">
+      <div class="seg" id="yRange">
+        <button type="button" data-v="2026" aria-pressed="true">2026 年</button>
+        <button type="button" data-v="2025" aria-pressed="false">2025 年起</button>
+      </div>
+    </div>
+    <div class="chart tall" id="chart2026"></div>
+    <details class="dt"><summary>查看数据表（月均价）</summary><div id="tbl2026"></div></details>
+  </div>
+</section>
+
+<section class="sec" id="spread">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">02</span>
+      <div>
+        <h2>现货与期货：两个油价</h2>
+        <p class="sec-desc">新闻里常说的“布伦特油价”通常是期货价格，本页用的是现货价格。今年这两者罕见地分道扬镳。</p>
+      </div>
+    </header>
+    <div class="grid2">
+      <div class="fig">
+        <h3 class="h3">为什么现货比期货贵这么多</h3>
+        <p>期货反映的是未来几个月的预期，现货是“现在就要的油”。海峡停航让眼下的实物供应出现缺口，炼厂愿意为马上能到手的原油付出高额溢价，而期货交易者押注海峡迟早会重开。</p>
+        <p>美国能源信息署（EIA）的数据显示，4 月初布伦特现货比近月期货贵出 25 美元以上；普氏评估的 Dated Brent 4 月 7 日一度超过每桶 144 美元，比期货高出约 35 美元。北海 Forties 等实货的成交价一度接近 150 美元。</p>
+        <p class="muted small">不同机构的现货评估方法不同，所以同一天的“现货价”会有差别。本页统一采用 EIA 公布的数据。</p>
+      </div>
+      <figure class="fig">
+        <figcaption><h3 class="h3">布伦特与 WTI 的价差</h3><p class="muted">现货价格之差，美元/桶。2025 年平均只有 3.6 美元；以美国内陆为交割地的 WTI 受海运中断的冲击小得多，10 月价差一度拉大到 37.6 美元。</p></figcaption>
+        <div class="chart" id="chartSpread"></div>
+        <details class="dt"><summary>查看数据表（月均）</summary><div id="tblSpread"></div></details>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="long">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">03</span>
+      <div>
+        <h2>四十年油价</h2>
+        <p class="sec-desc">1986 年以来的布伦特与 WTI 现货价格，美元/桶（名义价格，未扣除通胀）。</p>
+      </div>
+    </header>
+    <div class="controls">
+      <div class="seg" id="longRange">
+        <button type="button" data-v="1986" aria-pressed="true">1986 年起</button>
+        <button type="button" data-v="2000" aria-pressed="false">2000 年起</button>
+        <button type="button" data-v="2019" aria-pressed="false">2019 年起</button>
+      </div>
+    </div>
+    <div class="chart tall" id="chartLong"></div>
+    <p class="note">2025 年以前为周均价，所以单日的极端价格（如 2020 年 4 月 20 日 WTI 的 −36.98 美元）在图上被平滑掉了。</p>
+  </div>
+</section>
+
+<section class="sec" id="annual">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">04</span>
+      <div>
+        <h2>年均价</h2>
+        <p class="sec-desc">布伦特现货年平均价格，美元/桶。2026 年为截至 12 月 8 日的平均值。</p>
+      </div>
+    </header>
+    <div class="chart" id="chartAnnual"></div>
+    <details class="dt"><summary>查看数据表</summary><div id="tblAnnual"></div></details>
+    <div class="callout"><b>IMF 怎么看：</b>IMF 十月《世界经济展望》假设，2026 年原油均价约 <b>95.7 美元</b>（布伦特、迪拜、WTI 三种现货的平均），比 2025 年高 41%；2027 年回落到 <b>87.4 美元</b>。这一假设的前提是霍尔木兹海峡在 2027 年 3 月重新开放、10 月前后恢复到接近战前的状态。</div>
+  </div>
+</section>
+
+<section class="sec" id="hormuz">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">05</span>
+      <div>
+        <h2>海峡与海湾</h2>
+      </div>
+    </header>
+    <div class="topics three">
+      <article class="topic">
+        <p class="topic-tag">咽喉</p>
+        <h3>四分之一的海运石油</h3>
+        <p>战前，全球约四分之一的海运石油贸易要经过霍尔木兹海峡。战争爆发后通航几乎停止；8 月底战事再起前，日通过量曾回升到约 800 万—900 万桶，10 月初在袭船事件不断的情况下仍有约 1,000 万桶，但远低于战前水平。</p>
+      </article>
+      <article class="topic">
+        <p class="topic-tag">运价</p>
+        <h3>油轮比油还紧</h3>
+        <p>绕行、保险和战争风险让油轮租金一再刷新纪录。9 月初海湾袭击升级后，超大型油轮（VLCC）运费创下历史新高；10 月租金再创纪录，进一步拉大了期货价格与实际到岸成本之间的差距。</p>
+      </article>
+      <article class="topic">
+        <p class="topic-tag">海湾经济</p>
+        <h3>产油国反而最受伤</h3>
+        <p>油价虽高，海湾国家的油却运不出去。IMF 预计科威特、伊拉克、卡塔尔 2026 年经济收缩超过 15%，巴林收缩 11.3%，沙特收缩 3.3%，整个中东和中亚地区转为负增长。中国 11 月原油日均进口量回升到战前水平。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">06</span>
+      <div><h2>数据与说明</h2></div>
+    </header>
+    <ul class="plain">
+      <li><b>油价：</b>美国能源信息署（EIA）布伦特（欧洲）与 WTI（美国库欣）原油现货离岸价，由开源数据仓库 datasets/oil-prices 整理（公有领域）。2025 年以前为周均价，2025 年起为每日价格，数据截至 <span id="oilLast"></span>。</li>
+      <li><b>期货与评估价：</b>EIA《今日能源》2026 年 4 月 24 日分析；普氏（S&amp;P Global Platts）、伦敦证券交易所集团（LSEG）等的报道。</li>
+      <li><b>IMF 假设与海湾经济：</b>IMF《世界经济展望》2026 年 10 月。</li>
+      <li><b>海峡通行与运价：</b>路透社、Semafor、普氏等公开报道。</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>世界经济 · 2026 年度数据报告 · <a href="index.html">总览</a> · <a href="huilv.html">汇率</a> · <a href="maoyi.html">贸易</a> · <a href="shiyou.html">石油</a> · <a href="huangjin.html">黄金</a></span>
+    <span><a href="https://github.com/wanglu2016/shijie-jingji">GitHub 源代码</a> · <a href="https://github.com/wanglu2016/shijie-jingji/raw/main/download/shijie-jingji-site.zip">下载离线版</a></span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script src="assets/data/oil.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/oil.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汇率 · 世界经济 2026</title>
+<meta name="description" content="2026 年的汇率：美元先跌后涨，人民币和韩元逆势走强，日元跌到 40 年低点。21 种货币对美元的走势、美元指数、换算器。">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="汇率 · 世界经济 2026">
+<meta property="og:description" content="2026 年的汇率：美元先跌后涨，人民币和韩元逆势走强，日元跌到 40 年低点。21 种货币对美元的走势、美元指数、换算器。">
+<meta property="og:image" content="https://wanglu2016.github.io/shijie-jingji/assets/img/og.png">
+<meta property="og:url" content="https://wanglu2016.github.io/shijie-jingji/huilv.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("we-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="世界经济 首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="1.8"><circle cx="16" cy="16" r="9.5"/><ellipse cx="16" cy="16" rx="4.2" ry="9.5"/><path d="M6.8 12.5h18.4M6.8 19.5h18.4"/></g></svg>
+      <span class="brand-text">世界经济</span><span class="brand-year">2026</span>
+    </a>
+    <nav class="nav" aria-label="页面">
+      <a href="index.html">总览</a>
+      <a href="huilv.html" aria-current="page">汇率</a>
+      <a href="maoyi.html">贸易</a>
+      <a href="shiyou.html">石油</a>
+      <a href="huangjin.html">黄金</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色/浅色">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero sub" id="top">
+  <div class="wrap">
+    <p class="kicker">世界经济 · 2026 专题</p>
+    <h1 class="hero-title">汇率</h1>
+    <p class="hero-sub">强美元回来了，人民币和韩元却逆势走强</p>
+    <p class="lead">2026 年开局，美元延续了 2025 年的跌势，1 月 27 日美元指数跌到 96 附近。二月底伊朗战争爆发后，避险需求、油价冲击和美联储转向加息又把美元推了回去：到 12 月初，美元指数升到约 <b>104.8</b>，全年涨了约 6.6%。21 种主要货币里有 18 种对美元贬值；靠出口撑腰的<b>人民币</b>和<b>韩元</b>是少数例外。</p>
+
+    <div class="tiles tiles-5" id="fxTiles"></div>
+
+    <nav class="toc" aria-label="本页目录">
+      <a href="#ytd">今年涨跌</a><a href="#dxy">美元指数</a><a href="#viewer">走势查看</a><a href="#convert">换算器</a><a href="#stories">三个故事</a><a href="#about">数据</a>
+    </nav>
+  </div>
+</section>
+
+<section class="sec" id="ytd">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">01</span>
+      <div>
+        <h2>2026 年，各货币对美元涨了多少</h2>
+        <p class="sec-desc">从 2025 年最后一个交易日到 <span class="fx-last"></span>，各货币对美元的升值（正）或贬值（负）幅度，%。</p>
+      </div>
+    </header>
+    <div class="chart" id="chartYtd"></div>
+    <details class="dt"><summary>查看数据表</summary><div id="tblYtd"></div></details>
+  </div>
+</section>
+
+<section class="sec" id="dxy">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">02</span>
+      <div>
+        <h2>美元指数</h2>
+        <p class="sec-desc">美元对欧元、日元、英镑、加元、瑞典克朗、瑞士法郎六种货币的加权指数（1973 年 3 月 = 100），数值越高代表美元越强。</p>
+      </div>
+    </header>
+    <div class="controls">
+      <div class="seg" id="dxyRange">
+        <button type="button" data-v="2026" aria-pressed="true">2026 年</button>
+        <button type="button" data-v="5" aria-pressed="false">5 年</button>
+        <button type="button" data-v="all" aria-pressed="false">1999 年起</button>
+      </div>
+    </div>
+    <div class="chart tall" id="chartDxy"></div>
+    <p class="note">本页的美元指数按 ICE 美元指数（DXY）公布的权重与公式，用美联储每日中午买入汇率复算，与交易所的实时报价略有差别，仅供参考。</p>
+  </div>
+</section>
+
+<section class="sec" id="viewer">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">03</span>
+      <div>
+        <h2>走势查看器</h2>
+        <p class="sec-desc">选一种货币和时间范围。可以按“每 1 美元兑多少本币”看，也可以换成“每 100 单位兑多少人民币”。</p>
+      </div>
+    </header>
+    <div class="controls">
+      <label class="search"><span class="sr">选择货币</span><select id="ccySel" class="sel"></select></label>
+      <div class="seg" id="quoteMode">
+        <button type="button" data-v="usd" aria-pressed="true">每 1 美元兑</button>
+        <button type="button" data-v="inv" aria-pressed="false">每 1 单位兑美元</button>
+        <button type="button" data-v="cny" aria-pressed="false">每 100 单位兑人民币</button>
+      </div>
+      <div class="seg" id="ccyRange">
+        <button type="button" data-v="2026" aria-pressed="false">2026 年</button>
+        <button type="button" data-v="5" aria-pressed="true">5 年</button>
+        <button type="button" data-v="10" aria-pressed="false">10 年</button>
+        <button type="button" data-v="all" aria-pressed="false">全部</button>
+      </div>
+    </div>
+    <div class="stat-list" id="ccyStats"></div>
+    <div class="chart tall" id="chartCcy" style="margin-top:16px"></div>
+    <p class="note">2016 年以前为月平均值，2016—2024 年为每周最后一个交易日，2025 年起为每日数据。</p>
+  </div>
+</section>
+
+<section class="sec" id="convert">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">04</span>
+      <div>
+        <h2>换算器</h2>
+        <p class="sec-desc">用最新一个交易日的汇率，经美元交叉换算。</p>
+      </div>
+    </header>
+    <div class="calc">
+      <div class="calc-row">
+        <label>金额<input id="cvAmt" type="number" inputmode="decimal" value="100" min="0" step="any"></label>
+        <label>从<select id="cvFrom"></select></label>
+        <button class="swap" id="cvSwap" type="button" aria-label="交换两种货币">⇄</button>
+        <label>换成<select id="cvTo"></select></label>
+      </div>
+      <div class="calc-out" id="cvOut" aria-live="polite"></div>
+      <div class="calc-note" id="cvNote"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="stories">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">05</span>
+      <div>
+        <h2>2026 年的三个汇率故事</h2>
+      </div>
+    </header>
+    <div class="topics three">
+      <article class="topic">
+        <p class="topic-tag">人民币</p>
+        <h3>四年来最强</h3>
+        <p>人民币在 2025 年对美元升值约 4.5%，年底收复 7 关口；2026 年继续走强，11 月初升到 1 美元兑 6.65 附近，是 2022 年年中以来最强的水平。强劲的出口和破纪录的贸易顺差是主要支撑，中国人民银行则通过中间价控制升值节奏。</p>
+        <p>10 月，央行发文反驳“人民币被低估”的说法，表示不会用升值来解决全球失衡；11 月又把外汇存款准备金率从 4% 上调到 6%，被市场视为给升值降温的明确信号。</p>
+      </article>
+      <article class="topic">
+        <p class="topic-tag">日元</p>
+        <h3>40 年来最弱</h3>
+        <p>油价上涨让依赖能源进口的日本贸易逆差扩大，美日利差又迟迟没有收窄。7 月下旬日元跌破 1 美元兑 163 日元，创 1986 年以来新低。</p>
+        <p>日本 4—5 月已经干预过一次；7 月 30 日再次出手，次日美国财政部罕见地联合干预。日本财务省公布，7 月 30 日到 8 月 26 日共动用 15.4 万亿日元，其中 7 月 30 日单日 7.98 万亿日元，都是纪录。干预之后日元一度回到 155 附近，但年底又回到 160 上方。</p>
+      </article>
+      <article class="topic">
+        <p class="topic-tag">韩元</p>
+        <h3>芯片撑起的升值</h3>
+        <p>AI 服务器带动存储芯片出口暴增，9 月前 20 天韩国半导体出口同比增长约 2.6 倍。出口商大量结汇，让韩元在多数货币对美元贬值的一年里逆势上涨：6 月均价约 1,528 韩元兑 1 美元，12 月初升到 1,317。</p>
+        <p>IMF 估计韩国 2026 年经常账户顺差约 4,220 亿美元，是上一年的三倍多。韩国央行连续加息也提供了支撑。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">06</span>
+      <div><h2>数据与说明</h2></div>
+    </header>
+    <ul class="plain">
+      <li><b>汇率：</b>美联储 H.10 外汇汇率（纽约中午买入价），经 FRED 发布，由开源数据仓库 datasets/exchange-rates 整理（公有领域，PDDL）。统一为“每 1 美元兑多少本币”；欧元、英镑、澳元、新西兰元已取倒数。数据截至 <span class="fx-last"></span>。</li>
+      <li><b>美元指数：</b>按 ICE 美元指数公开公式复算：50.14348112 × EURUSD<sup>−0.576</sup> × USDJPY<sup>0.136</sup> × GBPUSD<sup>−0.119</sup> × USDCAD<sup>0.091</sup> × USDSEK<sup>0.042</sup> × USDCHF<sup>0.036</sup>。</li>
+      <li><b>换算器：</b>仅供参考，不是银行牌价；实际兑换会有买卖价差和手续费。</li>
+      <li><b>事件：</b>路透社、彭博社、日本财务省、韩国央行、IMF 等公开信息。</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>世界经济 · 2026 年度数据报告 · <a href="index.html">总览</a> · <a href="huilv.html">汇率</a> · <a href="maoyi.html">贸易</a> · <a href="shiyou.html">石油</a> · <a href="huangjin.html">黄金</a></span>
+    <span><a href="https://github.com/wanglu2016/shijie-jingji">GitHub 源代码</a> · <a href="https://github.com/wanglu2016/shijie-jingji/raw/main/download/shijie-jingji-site.zip">下载离线版</a></span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script src="assets/data/fx.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/fx.js"></script>
+</body>
+</html>

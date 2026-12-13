@@ -1,0 +1,133 @@
+<!--title: 贸易 · 世界经济 2026-->
+<!--desc: 2026 年的全球贸易：AI 设备拉动货物贸易，战争拖累服务贸易；中国顺差再创纪录，美国关税被法院砍掉一半后又在重建。-->
+<!--scripts: assets/data/trade.js assets/js/trade.js-->
+<section class="hero sub" id="top">
+  <div class="wrap">
+    <p class="kicker">世界经济 · 2026 专题</p>
+    <h1 class="hero-title">贸易</h1>
+    <p class="hero-sub">AI 拉着货物跑，战争拖住了服务</p>
+    <p class="lead">今年三月，世界贸易组织（WTO）预计 2026 年货物贸易量只增长 1.9%；到了十月，这个数字翻了一倍多，变成 <b>3.9%</b>。原因是 AI 投资：服务器、芯片等“AI 赋能产品”贡献了上半年全球货物贸易增长的近一半。与此同时，中东战争让运输和旅游服务几乎停滞，服务贸易预测从 4.8% 下调到 3.3%。</p>
+
+    <div class="tiles tiles-6" id="trTiles"></div>
+
+    <nav class="toc" aria-label="本页目录">
+      <a href="#forecast">预测翻倍</a><a href="#leaders">谁买谁卖</a><a href="#balance">失衡</a><a href="#china">中国顺差</a><a href="#tariff">美国关税</a><a href="#about">数据</a>
+    </nav>
+  </div>
+</section>
+
+<section class="sec" id="forecast">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">01</span>
+      <div>
+        <h2>预测为什么翻倍</h2>
+        <p class="sec-desc">WTO 对全球贸易量增速的预测，%。同一年份，左边是 3 月的预测，右边是 10 月的预测。</p>
+      </div>
+    </header>
+    <div class="grid2">
+      <figure class="fig">
+        <figcaption><h3 class="h3">货物在上调，服务在下调</h3><p class="muted">2025 年货物贸易量实际增长 4.2%。</p></figcaption>
+        <div class="chart" id="chartForecast"></div>
+        <details class="dt"><summary>查看数据表</summary><div id="tblForecast"></div></details>
+      </figure>
+      <div class="fig">
+        <h3 class="h3">两股相反的力量</h3>
+        <p><b>AI：</b>数据中心建设带动服务器、芯片和相关设备的跨境采购。WTO 统计，2026 年上半年全球货物贸易额同比增长约 15%，远快于 3.5% 的贸易量增长；其中 AI 赋能产品贡献了货物贸易额增长的 47%。</p>
+        <p><b>战争：</b>中东冲突推高燃料成本、打乱航线、压垮当地旅游业。WTO 把 2026 年运输服务和旅行服务的增速预测分别下调到 0.9% 和 0.2%。</p>
+        <p><b>2027 年：</b>如果冲突及时化解，WTO 预计货物和服务贸易量将分别增长 4.1% 和 6.4%，合计约 4.7%。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="leaders">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">02</span>
+      <div>
+        <h2>谁在卖，谁在买</h2>
+        <p class="sec-desc">2025 年货物贸易额前 15 位，十亿美元。全球出口总额 26.3 万亿美元，比上年增长 7%。</p>
+      </div>
+    </header>
+    <div class="controls">
+      <div class="seg" id="leadMode">
+        <button type="button" data-v="exp" aria-pressed="true">出口</button>
+        <button type="button" data-v="imp" aria-pressed="false">进口</button>
+      </div>
+    </div>
+    <div class="chart" id="chartLeaders"></div>
+    <details class="dt"><summary>查看数据表</summary><div id="tblLeaders"></div></details>
+    <p class="note">按 WTO 口径，含欧盟内部贸易和转口贸易（如中国香港）。</p>
+  </div>
+</section>
+
+<section class="sec" id="balance">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">03</span>
+      <div>
+        <h2>失衡：谁在攒顺差</h2>
+        <p class="sec-desc">2026 年经常账户差额（IMF 估计），十亿美元。经常账户包括货物、服务贸易和跨境收益，是衡量一国对外“收支”最完整的指标。</p>
+      </div>
+    </header>
+    <div class="chart" id="chartBca"></div>
+    <details class="dt"><summary>查看数据表（2024—2027 年）</summary><div id="tblBca"></div></details>
+    <div class="callout">美国一家的逆差（约 1.26 万亿美元）与中国、韩国两国的顺差之和相当。韩国顺差一年里增加到上一年的三倍多，主要来自芯片出口。理论上全球各国的经常账户加起来应为零，但统计误差让 IMF 数据的全球合计为正（2026 年约 8,700 亿美元）。</div>
+  </div>
+</section>
+
+<section class="sec" id="china">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">04</span>
+      <div>
+        <h2>中国的万亿顺差</h2>
+        <p class="sec-desc">中国货物贸易顺差，十亿美元（海关口径）。</p>
+      </div>
+    </header>
+    <div class="grid2">
+      <figure class="fig">
+        <figcaption><h3 class="h3">连续两年超过 1 万亿美元</h3><p class="muted">2026 年仅前 11 个月就达到 1.16 万亿美元，全年将超过 2025 年的纪录。</p></figcaption>
+        <div class="chart" id="chartChina"></div>
+        <details class="dt"><summary>查看数据表</summary><div id="tblChina"></div></details>
+      </figure>
+      <div class="fig">
+        <h3 class="h3">11 月：进出口双双大增</h3>
+        <div class="stat-list" style="grid-template-columns:1fr 1fr;margin-top:8px" id="cnNov"></div>
+        <p style="margin-top:14px">出口增长由 AI 相关的高技术产品带动；进口大增则部分因为原油进口回到战前水平。对美出口在去年关税压低的基数上大幅反弹。</p>
+        <p>国内需求依旧疲弱：11 月国内汽车销量同比下降 23.1%，汽车出口却增长 46.7%。中美贸易休战将于 1 月 10 日到期，美国 11 月 25 日又提议对包括中国在内的 14 个经济体加征新的 301 关税，2027 年的贸易风险正在累积。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tariff">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">05</span>
+      <div>
+        <h2>美国关税：涨上去，被砍下来，又在重建</h2>
+        <p class="sec-desc">美国平均有效关税税率（按进口额加权，%），耶鲁大学预算实验室在各时点的估算。</p>
+      </div>
+    </header>
+    <div class="chart" id="chartTariff"></div>
+    <details class="dt"><summary>查看数据表</summary><div id="tblTariff"></div></details>
+    <p class="note">这里是“政策税率”：假设各国进口份额不变时，现行关税对应的平均税率。实际征收的税率会因企业转单、豁免和申报时间差而更低（例如 2025 年 12 月实际约 9.9%）。</p>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="sec-no">06</span>
+      <div><h2>数据与说明</h2></div>
+    </header>
+    <ul class="plain">
+      <li><b>贸易量预测、主要贸易方：</b>WTO《全球贸易展望与统计》2026 年 3 月版与 10 月更新（含附表 1）。</li>
+      <li><b>经常账户：</b>IMF《世界经济展望》2026 年 10 月数据库（指标 BCA），2026、2027 年为估计和预测。</li>
+      <li><b>中国贸易：</b>中国海关总署发布的数据，经美联社、路透社、法新社等报道；2025 年顺差约 1.19 万亿美元。</li>
+      <li><b>美国关税：</b>耶鲁大学预算实验室《美国关税状况》系列报告；2026 年 11 月底的 11.2% 亦见彭博关税追踪。</li>
+    </ul>
+  </div>
+</section>
